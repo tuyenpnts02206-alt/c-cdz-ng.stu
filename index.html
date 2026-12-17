@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cụcdzàng — Ôn Thi Hoài Cổ</title>
+
+  <!-- Google Fonts with full Vietnamese support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            retro: {
+              teal: '#3B5956',
+              tealDark: '#263D3B',
+              tealDeep: '#172928',
+              cream: '#FAF3E3',
+              paper: '#F2E5C8',
+              paperDark: '#E5D3AE',
+              brick: '#A93836',
+              brickDark: '#7D2322',
+              gold: '#F2B84B',
+              goldDark: '#C98E23',
+              ink: '#1A2D2C',
+            }
+          },
+          fontFamily: {
+            display: ['"Anton"', 'sans-serif'],
+            condensed: ['"Oswald"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .bg-vintage-board {
+      background-color: #3B5956;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(250, 243, 227, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(23, 41, 40, 0.35) 0%, transparent 50%),
+        radial-gradient(rgba(250, 243, 227, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 14px 14px;
+    }
+
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    }
+
+    .signboard-title {
+      color: #FAF3E3;
+      -webkit-text-stroke: 2px #172928;
+      text-shadow:
+        1px 1px 0 #A93836,
+        2px 2px 0 #A93836,
+        3px 3px 0 #A93836,
+        4px 4px 0 #A93836,
+        5px 5px 0 #A93836,
+        6px 6px 0 #7D2322,
+        7px 7px 0 #172928,
+        9px 11px 14px rgba(15, 28, 27, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .signboard-title-sm {
+      color: #FAF3E3;
+      text-shadow:
+        1px 1px 0 #A93836,
+        2px 2px 0 #A93836,
+        3px 3px 0 #172928;
+      letter-spacing: 0.04em;
+    }
+
+    .script-glow {
+      text-shadow: 2px 2px 0 #172928, 0 2px 8px rgba(23, 41, 40, 0.45);
+    }
+
+    .retro-card {
+      box-shadow: 5px 5px 0px #172928;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .retro-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #172928;
+    }
+    .retro-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #172928;
+    }
+
+    .retro-btn {
+      box-shadow: 3px 3px 0px #172928;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .retro-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #172928;
+    }
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #172928;
+    }
+
+    .stamp-badge {
+      border: 2px dashed rgba(250, 243, 227, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-vintage-board text-retro-cream font-sans min-h-screen flex flex-col relative selection:bg-retro-gold selection:text-retro-ink">
+
+  <!-- Subtle grain overlay -->
+  <div class="pointer-events-none fixed inset-0 grain-overlay z-0"></div>
+
+  <!-- HEADER -->
+  <header class="relative z-10 bg-retro-tealDeep/95 backdrop-blur-xs border-b-4 border-retro-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-lg bg-retro-brick border-2 border-retro-ink retro-btn flex items-center justify-center text-retro-cream text-xl">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="font-display text-2xl leading-none signboard-title-sm">CỤCDZÀNG.stu</div>
+          <div class="font-condensed text-[11px] tracking-widest uppercase text-retro-gold mt-0.5">
+            Tủ Sách Ôn Thi Lớp 11 &amp; 12
+          </div>
+        </div>
+      </a>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <a href="#subjects"
+          class="px-3.5 py-2 rounded-lg bg-retro-tealDark hover:bg-retro-teal text-retro-cream border-2 border-retro-ink font-condensed uppercase tracking-wider text-xs sm:text-sm transition">
+          <i class="fas fa-book-open mr-1.5 text-retro-gold"></i>Tủ sách
+        </a>
+        <a href="#knowledge-review"
+          class="px-3.5 py-2 rounded-lg bg-retro-tealDark hover:bg-retro-teal text-retro-cream border-2 border-retro-ink font-condensed uppercase tracking-wider text-xs sm:text-sm transition">
+          <i class="fas fa-lightbulb mr-1.5 text-retro-gold"></i>Ôn lại kiến thức nè
+        </a>
+        <a href="quiz.html?subject=vatly"
+          class="retro-btn px-4 py-2 rounded-lg bg-retro-brick hover:bg-retro-brickDark text-retro-cream border-2 border-retro-ink font-condensed uppercase tracking-wider text-xs sm:text-sm flex items-center gap-2">
+          <span>Vào ôn tập ngay</span>
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 w-full space-y-12">
+
+    <!-- HERO SECTION -->
+    <section class="relative rounded-2xl border-4 border-retro-ink bg-retro-tealDark/70 p-6 sm:p-10 md:p-12 overflow-hidden shadow-[8px_8px_0px_#172928]">
+      <!-- Decorative Vintage Postmark SVG (top right) -->
+      <svg class="hidden md:block absolute top-5 right-8 w-56 h-24 text-retro-ink/40 pointer-events-none" viewBox="0 0 240 100" fill="none">
+        <path d="M10 35 Q 40 20, 70 35 T 130 35 T 190 35" stroke="currentColor" stroke-width="2" />
+        <path d="M10 47 Q 40 32, 70 47 T 130 47 T 190 47" stroke="currentColor" stroke-width="2" />
+        <path d="M10 59 Q 40 44, 70 59 T 130 59 T 190 59" stroke="currentColor" stroke-width="2" />
+        <circle cx="195" cy="48" r="32" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="195" cy="48" r="24" stroke="currentColor" stroke-width="1.5" />
+        <text x="195" y="52" text-anchor="middle" fill="currentColor" font-size="10" font-family="Oswald, sans-serif" letter-spacing="1">11 • 12</text>
+      </svg>
+
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <p class="font-script text-retro-gold text-2xl sm:text-3xl script-glow mb-2">
+          Hân hạnh giới thiệu góc ôn tập:
+        </p>
+
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl uppercase leading-none signboard-title my-3 select-none">
+          CỤCDZÀNG.stu
+        </h1>
+
+        <p class="font-condensed text-retro-ink bg-retro-gold/95 inline-block px-4 py-1 border-2 border-retro-ink text-sm sm:text-lg font-bold uppercase tracking-wider mt-3 shadow-[3px_3px_0px_#172928]">
+          Lấy cảm hứng từ bảng phấn &amp; biển hiệu xưa
+        </p>
+
+        <p class="text-retro-paper/90 text-sm sm:text-base max-w-xl mx-auto mt-5 leading-relaxed">
+          Hệ thống đề cương &amp; trắc nghiệm <strong class="text-retro-cream">Lớp 11 &amp; Lớp 12</strong> chuẩn GDPT 2018 — tự động chấm điểm thang 10, lưu tiến độ và có lời giải chi tiết.
+        </p>
+
+        <!-- Action Row -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <a href="#subjects"
+            class="retro-btn px-6 py-3 rounded-xl bg-retro-cream text-retro-ink border-2 border-retro-ink font-condensed uppercase tracking-wider text-base font-bold flex items-center gap-2 hover:bg-retro-paper">
+            <i class="fas fa-book text-retro-brick"></i>
+            <span>Chọn môn ôn ngay</span>
+          </a>
+          <span class="font-script text-retro-gold text-2xl sm:text-3xl script-glow rotate-[-3deg] inline-block">
+            Mại dô!
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Stats Strip -->
+      <div class="mt-9 pt-6 border-t-2 border-dashed border-retro-cream/25 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="stamp-badge rounded-lg py-2.5 px-3 bg-retro-tealDeep/50">
+          <div class="font-display text-2xl text-retro-gold">11 &amp; 12</div>
+          <div class="text-xs text-retro-paper/85 uppercase font-condensed tracking-wider">Hai khối lớp ôn thi</div>
+        </div>
+        <div class="stamp-badge rounded-lg py-2.5 px-3 bg-retro-tealDeep/50">
+          <div class="font-display text-2xl text-retro-cream">06 MÔN</div>
+          <div class="text-xs text-retro-paper/85 uppercase font-condensed tracking-wider">Toán, Lí, Hóa, Sử, Địa, Tin</div>
+        </div>
+        <div class="stamp-badge rounded-lg py-2.5 px-3 bg-retro-tealDeep/50">
+          <div class="font-display text-2xl text-retro-gold">100%</div>
+          <div class="text-xs text-retro-paper/85 uppercase font-condensed tracking-wider">Có lời giải chi tiết</div>
+        </div>
+        <div class="stamp-badge rounded-lg py-2.5 px-3 bg-retro-tealDeep/50">
+          <div class="font-display text-2xl text-retro-cream">2 CHẾ ĐỘ</div>
+          <div class="text-xs text-retro-paper/85 uppercase font-condensed tracking-wider">Luyện tập &amp; Thi thử</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS SECTION ("Tủ Sách Lớp 11, Lớp 12 & Tiếng Anh") -->
+    <section id="subjects" class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-script text-retro-gold text-xl">Chọn khối lớp &amp; kì thi của bạn:</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase signboard-title-sm">
+            Tủ Sách Lớp 11 &amp; Lớp 12
+          </h2>
+        </div>
+        <div id="selectedStatusLabel" class="px-3 py-1.5 rounded-lg bg-retro-tealDeep border-2 border-retro-ink text-xs font-semibold text-retro-gold">
+          Đang xem: Lớp 11 • Thi Cuối Kì I
+        </div>
+      </div>
+
+      <!-- Grade & Special Tabs + Exam Term Bar -->
+      <div class="bg-retro-tealDark/85 border-2 border-retro-ink rounded-xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-[4px_4px_0px_#172928]">
+        <!-- Grade / Tab Switcher -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-condensed uppercase text-xs tracking-wider text-retro-paper/80 mr-1">Chọn mục:</span>
+          <button type="button" onclick="selectTab('11')" id="tabBtn11"
+            class="retro-btn px-4 py-1.5 rounded-lg font-display text-base uppercase tracking-wide border-2 border-retro-ink bg-retro-gold text-retro-ink">
+            Lớp 11
+          </button>
+          <button type="button" onclick="selectTab('12')" id="tabBtn12"
+            class="retro-btn px-4 py-1.5 rounded-lg font-display text-base uppercase tracking-wide border-2 border-retro-ink bg-retro-tealDeep text-retro-cream hover:bg-retro-teal">
+            Lớp 12
+          </button>
+          <button type="button" onclick="selectTab('tienganh')" id="tabBtnEnglish"
+            class="retro-btn px-4 py-1.5 rounded-lg font-display text-base uppercase tracking-wide border-2 border-retro-ink bg-retro-tealDeep text-retro-cream hover:bg-retro-teal">
+            Lớp Tiếng Anh
+          </button>
+        </div>
+
+        <!-- Term Pills (Visible for Lớp 11) -->
+        <div class="flex items-center gap-2 flex-wrap" id="termPills">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Content Area: Either Subject Grid (Lớp 11) OR Empty State ("Chưa có nội dung") -->
+      <div id="libraryContent">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE REVIEW SECTION ("Ôn lại kiến thức nè") -->
+    <section id="knowledge-review" class="space-y-5 pt-2">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-script text-retro-gold text-xl">Góc tóm tắt lý thuyết:</span>
+          <h2 class="font-display text-3xl sm:text-4xl uppercase signboard-title-sm">
+            Ôn lại kiến thức nè
+          </h2>
+        </div>
+        <span class="text-xs text-retro-paper/85 bg-retro-tealDeep px-3 py-1.5 rounded-lg border-2 border-retro-ink">
+          <i class="fas fa-book-reader mr-1.5 text-retro-gold"></i>Đang chuẩn bị nội dung
+        </span>
+      </div>
+
+      <div class="bg-retro-cream text-retro-ink rounded-2xl border-4 border-retro-ink p-8 sm:p-10 text-center shadow-[8px_8px_0px_#172928]">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-retro-paperDark border-2 border-retro-ink flex items-center justify-center text-2xl text-retro-brick mb-3">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-retro-ink">
+          Ôn lại kiến thức nè
+        </h3>
+        <p class="font-condensed text-lg uppercase tracking-wider text-retro-brick font-bold mt-2">
+          Chưa có nội dung
+        </p>
+        <p class="text-sm text-retro-ink/75 max-w-md mx-auto mt-2">
+          Phần tóm tắt lý thuyết đang chờ hoàn thiện sitemap và nội dung chi tiết.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 bg-retro-tealDeep border-t-4 border-retro-ink py-6 px-4 text-center text-xs text-retro-paper/80">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="font-condensed uppercase tracking-wider">
+        <span class="text-retro-gold font-bold">Cụcdzàng</span> • Nền tảng ôn tập kiến thức &amp; luyện thi THPT
+      </div>
+      <div class="font-script text-retro-gold text-base">
+        Chúc bạn ôn tập thật tốt!
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const terms11 = [
+      { id: 'ck1', label: 'Thi Cuối Kì I' },
+      { id: 'gk2', label: 'Giữa Kì II' },
+      { id: 'ck2', label: 'Thi Cuối Kì II' },
+    ];
+
+    const subjects11 = [
+      { id: 'vatly', name: 'Vật Lí 11', icon: 'fa-atom', tag: '84 câu • Dao động & Sóng', desc: 'Dao động điều hòa, sóng cơ, giao thoa & bài tập tính toán chi tiết.' },
+      { id: 'hoahoc', name: 'Hóa Học 11', icon: 'fa-flask', tag: 'Cân bằng & Hữu cơ', desc: 'Cân bằng hóa học, Nitơ – Lưu huỳnh và đại cương hóa hữu cơ.' },
+      { id: 'toan', name: 'Toán 11', icon: 'fa-square-root-variable', tag: 'Lượng giác & Giới hạn', desc: 'Hàm số lượng giác, dãy số, cấp số cộng/nhân và hình không gian.' },
+      { id: 'lichsu', name: 'Lịch Sử 11', icon: 'fa-landmark', tag: 'Lịch sử cận – hiện đại', desc: 'Cách mạng tư sản, CNXH và lịch sử bảo vệ Tổ quốc Việt Nam.' },
+      { id: 'diali', name: 'Địa Lí 11', icon: 'fa-earth-asia', tag: 'Kinh tế – Xã hội thế giới', desc: 'Toàn cầu hóa, khu vực hóa và địa lí các quốc gia, khu vực lớn.' },
+      { id: 'tinhoc', name: 'Tin Học 11', icon: 'fa-laptop-code', tag: 'Hệ điều hành & CSDL', desc: 'Kiến trúc máy tính, phần mềm nguồn mở và cơ sở dữ liệu quan hệ.' },
+    ];
+
+    let activeTab = '11'; // '11' | '12' | 'tienganh'
+    let activeTerm = 'ck1';
+
+    function renderTermPills() {
+      const container = document.getElementById('termPills');
+      if (activeTab !== '11') {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML =
+        `<span class="font-condensed uppercase text-xs tracking-wider text-retro-paper/80 mr-1">Kì thi:</span>` +
+        terms11.map(t => {
+          const isActive = t.id === activeTerm;
+          return `
+            <button type="button" onclick="selectTerm('${t.id}')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-retro-ink transition ${isActive ? 'bg-retro-brick text-retro-cream shadow-[2px_2px_0px_#172928]' : 'bg-retro-paper text-retro-ink hover:bg-retro-cream'}">
+              ${t.label}
+            </button>
+          `;
+        }).join('');
+    }
+
+    function renderEmptyState(title, subtitle) {
+      return `
+        <div class="bg-retro-cream text-retro-ink rounded-2xl border-4 border-retro-ink p-8 sm:p-12 text-center shadow-[6px_6px_0px_#172928]">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-retro-paperDark border-2 border-retro-ink flex items-center justify-center text-2xl text-retro-brick mb-4">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <h3 class="font-display text-3xl uppercase tracking-wide text-retro-ink">${title}</h3>
+          <p class="font-condensed text-lg uppercase tracking-wider text-retro-brick font-bold mt-2">
+            Chưa có nội dung
+          </p>
+          <p class="text-sm text-retro-ink/75 max-w-md mx-auto mt-2">
+            ${subtitle}
+          </p>
+          <button type="button" onclick="selectTab('11')"
+            class="retro-btn mt-6 px-5 py-2.5 rounded-xl bg-retro-gold text-retro-ink border-2 border-retro-ink font-condensed uppercase tracking-wider text-sm font-bold inline-flex items-center gap-2">
+            <i class="fas fa-arrow-left"></i>
+            <span>Quay lại Tủ sách Lớp 11</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderLibrary() {
+      const container = document.getElementById('libraryContent');
+      const statusLabel = document.getElementById('selectedStatusLabel');
+
+      if (activeTab === '12') {
+        statusLabel.textContent = 'Đang xem: Lớp 12 • Chưa có nội dung';
+        container.innerHTML = renderEmptyState(
+          'Tủ Sách Lớp 12',
+          'Dữ liệu đề cương và câu hỏi trắc nghiệm cho Lớp 12 hiện đang được biên soạn và sẽ cập nhật trong thời gian tới.'
+        );
+        return;
+      }
+
+      if (activeTab === 'tienganh') {
+        statusLabel.textContent = 'Đang xem: Lớp Tiếng Anh • Chưa có nội dung';
+        container.innerHTML = renderEmptyState(
+          'Lớp Tiếng Anh',
+          'Ngân hàng câu hỏi và đề ôn tập cho Lớp Tiếng Anh hiện chưa có nội dung.'
+        );
+        return;
+      }
+
+      const termObj = terms11.find(t => t.id === activeTerm) || terms11[0];
+      statusLabel.textContent = `Đang xem: Lớp 11 • ${termObj.label}`;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${subjects11.map((sub) => `
+            <a href="quiz.html?subject=${sub.id}&grade=11&term=${activeTerm}"
+              class="retro-card text-left rounded-xl p-5 border-2 border-retro-ink flex flex-col justify-between bg-retro-cream hover:bg-retro-paper text-retro-ink">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-retro-brick text-retro-cream border-2 border-retro-ink flex items-center justify-center text-lg">
+                    <i class="fas ${sub.icon}"></i>
+                  </div>
+                  <span class="font-condensed text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-retro-ink bg-retro-gold text-retro-ink">
+                    ${termObj.label}
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl uppercase tracking-wide mt-4 text-retro-ink">${sub.name}</h3>
+                <div class="font-condensed text-xs uppercase tracking-wider text-retro-brick font-bold mt-0.5">${sub.tag}</div>
+                <p class="text-xs text-retro-ink/80 mt-2.5 leading-relaxed">${sub.desc}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-dashed border-retro-ink/25 flex items-center justify-between text-xs font-bold">
+                <span class="text-retro-tealDark">Vào ôn tập &amp; thi thử</span>
+                <i class="fas fa-arrow-right text-retro-brick"></i>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function updateTabButtons() {
+      const tabs = {
+        '11': document.getElementById('tabBtn11'),
+        '12': document.getElementById('tabBtn12'),
+        'tienganh': document.getElementById('tabBtnEnglish'),
+      };
+      Object.entries(tabs).forEach(([key, el]) => {
+        if (key === activeTab) {
+          el.className = 'retro-btn px-4 py-1.5 rounded-lg font-display text-base uppercase tracking-wide border-2 border-retro-ink bg-retro-gold text-retro-ink';
+        } else {
+          el.className = 'retro-btn px-4 py-1.5 rounded-lg font-display text-base uppercase tracking-wide border-2 border-retro-ink bg-retro-tealDeep text-retro-cream hover:bg-retro-teal';
+        }
+      });
+    }
+
+    function selectTab(tab) {
+      activeTab = tab;
+      updateTabButtons();
+      renderTermPills();
+      renderLibrary();
+    }
+
+    function selectTerm(termId) {
+      activeTerm = termId;
+      renderTermPills();
+      renderLibrary();
+    }
+
+    updateTabButtons();
+    renderTermPills();
+    renderLibrary();
+  </script>
+</body>
+</html>
