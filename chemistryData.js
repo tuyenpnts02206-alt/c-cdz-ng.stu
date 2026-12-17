@@ -369,7 +369,7 @@ const CHEMISTRY_DATA = {
         C: "Mg.",
         D: "Cu."
       },
-      correct: "B",
+      correct: "A",
       explanation: "Nhôm (Al), sắt (Fe), chromium (Cr) bị thụ động hóa trong $\\text{H}_2\\text{SO}_4$ đặc nguội nên không phản ứng."
     },
     {
@@ -880,7 +880,7 @@ const CHEMISTRY_DATA = {
         },
         b: {
           text: "Hợp chất X có chứa nhóm chức ether.",
-          correct: false,
+          correct: true,
           explanation: "Trong cấu trúc có chứa liên kết ether C-O-C tạo cầu trong phân tử."
         },
         c: {
@@ -908,7 +908,7 @@ const CHEMISTRY_DATA = {
         },
         b: {
           text: "Prolin có chứa một nhóm chức ancol.",
-          correct: true,
+          correct: false,
           explanation: "Nhóm -OH nằm trong nhóm carboxyl -COOH, không phải nhóm chức ancol (alcohol)."
         },
         c: {
